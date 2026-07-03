@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="To-Do List Life Dashboard - A unified productivity interface combining time tracking, task management, focus timer, and quick links." />
+    <title>To-Do List Life Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="dashboard">
+      <!-- Header: Time and Greeting Section -->
+      <header class="dashboard__header">
+        <div class="time-display">
+          <time id="currentTime" class="time-display__time">--:--</time>
+          <date id="currentDate" class="time-display__date">-- -- --</date>
+        </div>
+
+        <section class="greeting-section">
+          <div class="greeting">
+            <h1 id="greetingText" class="greeting__text">Welcome</h1>
+          </div>
+          <div class="greeting-input">
+            <input
+              type="text"
+              id="userName"
+              class="greeting-input__field"
+              placeholder="Enter your name"
+              maxlength="50"
+              aria-label="Enter your name for personalized greeting"
+            />
+            <button
+              id="saveNameBtn"
+              class="greeting-input__btn"
+              aria-label="Save name"
+            >
+              Save
+            </button>
+          </div>
+        </section>
+
+        <!-- Theme Toggle -->
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Toggle between light and dark theme"
+        >
+          <span class="theme-toggle__icon">☀️</span>
+        </button>
+      </header>
+
+      <!-- Main Content Grid -->
+      <main class="dashboard__main">
+        <!-- To-Do List Section -->
+        <section class="todo-section" aria-labelledby="todoHeading">
+          <h2 id="todoHeading" class="todo-section__heading">To-Do List</h2>
+          
+          <div class="todo-input-container">
+            <input
+              type="text"
+              id="taskInput"
+              class="todo-input-container__input"
+              placeholder="Add a new task..."
+              aria-label="Add a new task"
+            />
+            <button
+              id="addTaskBtn"
+              class="todo-input-container__btn"
+              aria-label="Add task"
+            >
+              Add
+            </button>
+          </div>
+
+          <ul id="taskList" class="task-list" aria-live="polite" aria-label="Task list">
+            <!-- Tasks will be dynamically inserted here -->
+          </ul>
+        </section>
+
+        <!-- Focus Timer Section -->
+        <section class="timer-section" aria-labelledby="timerHeading">
+          <h2 id="timerHeading" class="timer-section__heading">Focus Timer</h2>
+          
+          <div class="timer-display">
+            <time id="timerDisplay" class="timer-display__time" aria-label="Timer display">
+              25:00
+            </time>
+          </div>
+
+          <div class="timer-controls">
+            <button
+              id="startTimerBtn"
+              class="timer-controls__btn timer-controls__btn--start"
+              aria-label="Start timer"
+            >
+              Start
+            </button>
+            <button
+              id="pauseTimerBtn"
+              class="timer-controls__btn timer-controls__btn--pause"
+              aria-label="Pause timer"
+              disabled
+            >
+              Pause
+            </button>
+            <button
+              id="resetTimerBtn"
+              class="timer-controls__btn timer-controls__btn--reset"
+              aria-label="Reset timer"
+            >
+              Reset
+            </button>
+          </div>
+
+          <!-- Settings Panel (Timer Duration) -->
+          <div class="settings-panel">
+            <label for="timerDuration" class="settings-panel__label">
+              Session Duration (minutes):
+            </label>
+            <div class="settings-panel__input-group">
+              <input
+                type="number"
+                id="timerDuration"
+                class="settings-panel__input"
+                min="1"
+                max="60"
+                value="25"
+                aria-label="Set timer duration in minutes"
+              />
+              <button
+                id="saveDurationBtn"
+                class="settings-panel__btn"
+                aria-label="Save timer duration"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="links-section" aria-labelledby="linksHeading">
+          <h2 id="linksHeading" class="links-section__heading">Quick Links</h2>
+
+          <div class="link-input-container">
+            <input
+              type="text"
+              id="linkTitle"
+              class="link-input-container__input"
+              placeholder="Link title"
+              maxlength="100"
+              aria-label="Quick link title"
+            />
+            <input
+              type="url"
+              id="linkUrl"
+              class="link-input-container__input"
+              placeholder="https://example.com"
+              aria-label="Quick link URL"
+            />
+            <button
+              id="addLinkBtn"
+              class="link-input-container__btn"
+              aria-label="Add quick link"
+            >
+              Add
+            </button>
+          </div>
+
+          <div id="quickLinksList" class="quick-links-container" aria-live="polite" aria-label="Quick links list">
+            <!-- Quick links will be dynamically inserted here -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/utilities.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
